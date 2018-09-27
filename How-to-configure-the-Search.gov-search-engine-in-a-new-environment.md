@@ -1,5 +1,17 @@
 # Prerequisites
-[Set up I14y](https://github.com/GSA/search-gov/wiki/Setting-up-i14y-with-usasearch-for-development)
+- [Set up I14y](https://github.com/GSA/search-gov/wiki/Setting-up-i14y-with-usasearch-for-development)
+- Install [Tika](https://tika.apache.org/), used to parse PDFs and other online documents:
+```
+$ brew install tika
+```
+- Verify your Tika installation:
+```
+tika -t spec/fixtures/pdf/test.pdf
+```
+- Run the Tika REST server:
+```
+$ tika-rest-server
+```
 
 # Steps
 1. In the search-gov console, create an I14y drawer with the handle `'searchgov'`:
@@ -16,9 +28,23 @@ yellow open   development-i14y-documents-searchgov-v1 7Xam03R8RzOyEzinjV3rcA   1
 
 2. Populate the drawer
 
-- With [Resque](https://github.com/GSA/search-gov#asynchronous-tasks) running, add a new domain on the [Search.gov Domains super admin page](http://localhost:3000/admin/searchgov_domains).
-- The `SearchgovDomainPreparerJob` will run in the background to set the domain scheme and status, and enqueue the `SitemapIndexerJob` to index the sitemap urls. (Note, when testing, it helps to test a domain with a limited number of sitemap URLs, such as `search.gov`: https://search.gov/sitemap.xml)
-- Refresh the "Search.gov Domains" page to verify that the "URLs count" for your domain has increased. The "Unfetched URLs Count" will decrease as the URLs are indexed.
+For local test purposes, you can add and index individual URLs manually:
+```ruby
+url = SearchgovUrl.create!(url: 'https://search.gov/')
+url.fetch
+url.reload #you should see 'OK' listed as the `url.last_crawl_status` if the url was successfully indexed
+```
+- Verify the I14y Elasticsearch document associated with that URL:
+```
+$ curl localhost:9256/development-i14y-documents-searchgov-v1/_search -d '
+{
+  "query":
+    {
+      "term": { "path": "https://search.gov/" }
+    }
+}'
+```
+For bulk & automated indexing, refer to [How to Manage Searchgov Domains & indexed content](https://github.com/GSA/search-gov/wiki/How-to-Manage-Searchgov-Domains-&-indexed-content)
 
 3. Create a test affiliate
 
