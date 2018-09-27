@@ -1,0 +1,91 @@
+# How to index a new domain
+- With [Resque](https://github.com/GSA/search-gov#asynchronous-tasks) running, add a new domain on the [Search.gov Domains super admin page](http://localhost:3000/admin/searchgov_domains).
+- The `SearchgovDomainPreparerJob` will run in the background to set the domain scheme and status, and enqueue the `SitemapIndexerJob` to index the sitemap urls. (Note, when testing, it helps to test a domain with a limited number of sitemap URLs, such as `search.gov`: https://search.gov/sitemap.xml)
+- Refresh the "Search.gov Domains" page to verify that the "URLs count" for your domain has increased. The "Unfetched URLs Count" will decrease as the URLs are indexed.
+
+# How to update a domain's status
+If a searchgov domain is unavailable due to a 403 block or a temporary issue, any indexing or crawling jobs will be blocked. The `SearchgovDomain#check_status` will check and update the status for a given domain:
+```ruby
+> sd = SearchgovDomain.find_by(domain: 'www.census.gov')
+=> #<SearchgovDomain id: 929, domain: "www.census.gov", clean_urls: true, status: "403 Forbidden", urls_count: 24654, unfetched_urls_count: 24654, created_at: "2018-06-27 14:06:17", updated_at: "2018-06-27 14:06:18", scheme: "http">
+# update the status
+> sd.check_status
+[Document Fetch] {"domain":"www.census.gov","time":"2018-07-02 16:07:40","type":"searchgov_domain","url":"http://www.census.gov/"}
+=> "200 OK"
+# update the activity
+> sd.done_indexing!
+# restart indexing
+> sd.index_urls
+```
+
+# How to bulk index a list of URLs
+1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. In the `/home/search/usasearch/current` directory, fire up the rails console and run:
+```ruby
+CSV.foreach('my_file.csv') do |row|
+  url = row[0] #or the appropriate column
+  SearchgovUrl.create(url: url)
+end
+```
+
+NOTE: There is a `bulk_index` rake task that should not be used until it's updated to simply create the URLs (as above), but not fetch them: https://www.pivotaltracker.com/story/show/157270274
+
+# How to promote a list of URLs
+1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. In the `/home/search/usasearch/current` directory, run:
+```
+$ searchgov:promote[/home/search/crawls/promotion_list.csv]
+```
+
+# How to demote a list of URLs
+1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. In the `/home/search/usasearch/current` directory, run:
+```
+$ searchgov:promote[/home/search/crawls/demotion_list.csv,false]
+``` 
+
+# How to Index Sitemaps
+
+### Index a sitemap for one domain
+Note: Super admins can now add domains via the [Search.gov Domains page](https://search.usa.gov/admin/searchgov_domains). Newly added domains will automatically have their sitemaps indexed, if they are listed on `robots.txt` OR located at `whatever.gov/sitemap.xml` or `whatever.gov/sitemap_index.xml`.
+```ruby
+> searchgov_domain = SearchgovDomain.find_by(domain: 'www.foo.gov')
+> searchgov_domain.index_sitemap
+```
+
+### Index sitemaps for all domains
+```ruby
+SearchgovDomain.where('status = "200 OK"').each do |sd|
+  SitemapIndexerJob.perform_later(searchgov_domain: sd)
+end
+```
+
+Caveat: If a sitemap contains redirected URLs, the sitemap indexing job may create additional new `SearchgovUrl` records. It does not currently fetch those automatically (but it will). For now, you can follow up a sitemap indexing process by indexing any unfetched urls:
+
+For one domain:
+```ruby
+SearchgovDomain.find_by(domain: 'foo.gov').index_urls
+```
+
+For any domains with unfetched urls:
+```ruby
+SearchgovDomain.where('unfetched_urls_count > 0').each{|sd| sd.index_urls }
+```
+
+### Pull URLs from any given sitemap
+Sometimes we are asked to index a sitemap at a given url that's neither `/sitemap.xml` nor listed on `robots.txt`. We're discouraging sites from doing that, because it prevents us and other search engines from indexing those automatically. However, super admins can now add those sitemap URLs via the [Search.gov Domains page](https://search.usa.gov/admin/searchgov_domains).
+
+If for some reason you need to extract the URLs from a sitemap manually, you can pull them this way:
+```ruby
+sitemap_url = 'https://whatever.gov/whatever_sitemap.xml'
+# extract urls
+urls = Sitemaps.fetch(sitemap_url).entries.map{|e| e.loc.to_s }
+```
+For additional options, refer to the [sitemaps gem documentation](https://github.com/lygaret/sitemaps).
+
+# How to delete a domain
+Domain deletion may involve the deletion of hundreds of thousands of `SearchgovUrl` records, as well as the corresponding indexed documents in ElasticSearch. Deletion of that data can take a very long time, so `SearchgovDomain` records should be deleted via a job:
+```ruby
+> searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
+> SearchgovDomainDestroyerJob.perform_later(searchgov_domain: searchgov_domain)
+```
