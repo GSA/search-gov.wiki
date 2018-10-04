@@ -72,14 +72,23 @@ For any domains with unfetched urls:
 SearchgovDomain.where('unfetched_urls_count > 0').each{|sd| sd.index_urls }
 ```
 
-### Pull URLs from any given sitemap
+### Index URLs from any given sitemap
 Sometimes we are asked to index a sitemap at a given url that's neither `/sitemap.xml` nor listed on `robots.txt`. We're discouraging sites from doing that, because it prevents us and other search engines from indexing those automatically. However, super admins can now add those sitemap URLs via the [Search.gov Domains page](https://search.usa.gov/admin/searchgov_domains).
 
-If for some reason you need to extract the URLs from a sitemap manually, you can pull them this way:
+If for some reason you need to extract the URLs from a sitemap manually, you can index this way:
 ```ruby
 sitemap_url = 'https://whatever.gov/whatever_sitemap.xml'
-# extract urls
-urls = Sitemaps.fetch(sitemap_url).entries.map{|e| e.loc.to_s }
+# extract the sitemap entries
+entries = Sitemaps.fetch(sitemap_url).entries
+
+# create the SearchgovUrl records
+entries.each do |entry|
+  SearchgovUrl.create(url: entry.loc.to_s, lastmod: entry.lastmod)
+end
+
+# trigger domain indexing
+sd = SearchgovDomain.find_by(domain: 'whatever.gov')
+sd.index_urls!
 ```
 For additional options, refer to the [sitemaps gem documentation](https://github.com/lygaret/sitemaps).
 
