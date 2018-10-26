@@ -31,7 +31,9 @@ end
 # kick off indexing those URLs
 sd = SearchgovDomain.find_by(domain: 'whatever.gov')
 
-# if the sd.activity is already 'indexing', you are done. The new URLs will automatically be indexed. If the 'activity' is 'idle', kick off the indexing:
+# if the sd.activity is already 'indexing', you are done;
+# the new URLs will automatically be indexed.
+# If the 'activity' is 'idle', kick off the indexing:
 sd.index_urls
 ```
 
