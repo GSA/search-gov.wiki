@@ -22,10 +22,17 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, fire up the rails console and run:
 ```ruby
+# create the SearchgovUrl records
 CSV.foreach('my_file.csv') do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create(url: url)
 end
+
+# kick off indexing those URLs
+sd = SearchgovDomain.find_by(domain: 'whatever.gov')
+
+# if the sd.activity is already 'indexing', you are done. The new URLs will automatically be indexed. If the 'activity' is 'idle', kick off the indexing:
+sd.index_urls
 ```
 
 NOTE: There is a `bulk_index` rake task that should not be used until it's updated to simply create the URLs (as above), but not fetch them: https://www.pivotaltracker.com/story/show/157270274
