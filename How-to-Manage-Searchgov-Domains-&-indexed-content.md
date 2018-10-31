@@ -20,10 +20,14 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 
 # How to bulk index a list of URLs
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
-1. In the `/home/search/usasearch/current` directory, fire up the rails console and run:
+1. In the `/home/search/usasearch/current` directory, fire up the rails console:
+```
+$ bundle exec rails c
+```
+
+Create and index the SearchgovUrl records:
 ```ruby
-# create the SearchgovUrl records
-CSV.foreach('my_file.csv') do |row|
+CSV.foreach('/home/search/crawls/my_file.csv') do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create(url: url)
 end
