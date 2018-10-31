@@ -27,7 +27,7 @@ $ bundle exec rails c
 
 Create and index the SearchgovUrl records:
 ```ruby
-CSV.foreach('/home/search/crawls/my_file.csv') do |row|
+CSV.foreach('/path/to/your/file/file.csv') do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create(url: url)
 end
