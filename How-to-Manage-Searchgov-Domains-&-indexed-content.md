@@ -47,14 +47,14 @@ NOTE: There is a `bulk_index` rake task that should not be used until it's updat
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, run:
 ```
-$ searchgov:promote[/home/search/crawls/promotion_list.csv]
+$ bundle exec rake searchgov:promote[/home/search/crawls/promotion_list.csv]
 ```
 
 # How to demote a list of URLs
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, run:
 ```
-$ searchgov:promote[/home/search/crawls/demotion_list.csv,false]
+$ bundle exec rake searchgov:promote[/home/search/crawls/demotion_list.csv,false]
 ``` 
 
 # How to Index Sitemaps
