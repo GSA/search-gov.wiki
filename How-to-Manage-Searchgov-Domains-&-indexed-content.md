@@ -12,10 +12,10 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 > sd.check_status
 [Document Fetch] {"domain":"www.census.gov","time":"2018-07-02 16:07:40","type":"searchgov_domain","url":"http://www.census.gov/"}
 => "200 OK"
-# update the activity
+# update the activity if the `sd.activity` is "indexing"
 > sd.done_indexing!
 # restart indexing
-> sd.index_urls
+> sd.index_sitemaps
 ```
 
 # How to bulk index a list of URLs
