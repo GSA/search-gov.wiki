@@ -111,3 +111,51 @@ Domain deletion may involve the deletion of hundreds of thousands of `SearchgovU
 > searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
 > SearchgovDomainDestroyerJob.perform_later(searchgov_domain: searchgov_domain)
 ```
+
+# How to check HTML/web document parsing
+Need to verify what data we're extracting from a web page or document? You just need the URL and/or an HTML snippet:
+
+## Parse an HTML document
+```ruby
+> url = 'https://search.gov/blog/sitemaps.html'
+> doc = HtmlDocument.new(document: open(url).read, url: url)
+> doc.title
+"XML Sitemaps"
+> doc.description
+""
+> puts doc.parsed_content
+XML Sitemaps
+An XML sitemap  (External link) is an XML formatted file...
+
+# other methods
+> ls doc
+WebDocument#methods: changed  created  document  language  metadata  parsed_content  url
+RobotsTaggable#methods: noindex?
+HtmlDocument#methods: description  keywords  redirect_url  title
+instance variables: @document  @html  @metadata  @parsed_content  @url
+```
+
+## Parse an HTML snippet
+```ruby
+> url = 'foo'
+> html = '<meta property="article:modified_time" content="2018-11-20 00:00:00" />'
+> doc = HtmlDocument.new(document: html, url: url)
+> doc.changed
+2018-11-20 00:00:00 -0500
+```
+
+## Parse an Application Document (PDF, DOC, etc.)
+First, be sure you've downloaded [Apache Tika](https://tika.apache.org/download.html) and are running the Tika REST server:
+```
+$ tika-rest-server
+```
+
+```ruby
+> url = 'https://search.gov/pdf/2014-04-11-search-big-data.pdf'
+> doc = ApplicationDocument.new(document: open(url), url: url)
+> doc.title
+> doc.parsed_content
+"Search Is the New Big Data Search Is..."
+> doc.title
+"Search Is the New Big Data"
+```
