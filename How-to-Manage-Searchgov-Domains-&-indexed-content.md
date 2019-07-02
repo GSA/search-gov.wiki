@@ -100,7 +100,7 @@ entries.each do |entry|
 end
 
 # trigger domain indexing
-sd = SearchgovDomain.find_by(domain: 'whatever.gov')
+sd = SearchgovDomain.find_by(domain: URI(sitemap_url).host)
 sd.index_urls!
 ```
 For additional options, refer to the [sitemaps gem documentation](https://github.com/lygaret/sitemaps).
