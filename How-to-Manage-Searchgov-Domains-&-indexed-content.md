@@ -32,7 +32,7 @@ CSV.foreach(filepath) do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create!(url: url)
 rescue => e
-  puts "#{url}: #{e}"
+  puts "Error processing #{url}: #{e}"
 end
 
 # kick off indexing those URLs
