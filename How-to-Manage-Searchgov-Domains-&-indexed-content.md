@@ -30,7 +30,9 @@ Create and index the SearchgovUrl records:
 filepath = '/path/to/your/file/file.csv'
 CSV.foreach(filepath) do |row|
   url = row[0] #or the appropriate column
-  SearchgovUrl.create(url: url)
+  SearchgovUrl.create!(url: url)
+rescue => e
+  puts "#{url}: #{e}"
 end
 
 # kick off indexing those URLs
