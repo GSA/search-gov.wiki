@@ -106,7 +106,7 @@ entries.each do |entry|
   end
   puts "Created #{entry.loc}".green
 rescue => e
-  puts "Failed to create #{entry.loc}: #{e}"
+  puts "Failed to create #{entry.loc}: #{e}".red
 end
 
 # trigger domain indexing
