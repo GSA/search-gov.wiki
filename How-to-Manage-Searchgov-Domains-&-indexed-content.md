@@ -104,7 +104,7 @@ entries.each do |entry|
   SearchgovUrl.find_or_create_by!(url: entry.loc.to_s).tap do |su|
     su.update(lastmod: entry.lastmod)
   end
-  puts "Created #{entry.loc}".green
+  puts "Created or updated #{entry.loc}".green
 rescue => e
   puts "Failed to create #{entry.loc}: #{e}".red
 end
