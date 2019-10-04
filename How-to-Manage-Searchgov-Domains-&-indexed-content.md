@@ -97,11 +97,16 @@ If for some reason you need to extract the URLs from a sitemap manually, you can
 ```ruby
 sitemap_url = 'https://whatever.gov/whatever_sitemap.xml'
 # extract the sitemap entries
-entries = Sitemaps.fetch(sitemap_url).entries
+entries = Sitemaps.fetch(sitemap_url).entries ; nil
 
 # create the SearchgovUrl records
 entries.each do |entry|
-  SearchgovUrl.create(url: entry.loc.to_s, lastmod: entry.lastmod)
+  SearchgovUrl.find_or_create_by!(url: entry.loc.to_s).tap do |su|
+    su.update(lastmod: entry.lastmod)
+  end
+  puts "Created #{entry.loc}".green
+rescue => e
+  puts "Failed to create #{entry.loc}: #{e}"
 end
 
 # trigger domain indexing
