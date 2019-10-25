@@ -48,6 +48,20 @@ sd.index_urls
 
 NOTE: There is a `bulk_index` rake task that should not be used until it's updated to simply create the URLs (as above), but not fetch them: https://www.pivotaltracker.com/story/show/157270274
 
+# How to re-index all URLs for a domain
+We automatically re-fetch and re-index all URLs every 30 days. However, sometimes a site admin will make a bulk change to the pages on their site, such as changing metadata or page structure, and they will request that we re-index their site. To do this, we need to set all their indexed URLs to `enqueued_for_reindex = true`, and kick off indexing. Example:
+
+```
+> sd = SearchgovDomain.find_by(domain: 'oig.hhs.gov')
+=> #<SearchgovDomain id: 1356, domain: "oig.hhs.gov", clean_urls: true, status: "200 OK", urls_count: 15203, unfetched_urls_count: 0, created_at: "2018-11-15 01:00:28", updated_at: "2019-10-25 13:23:35", scheme: "https", activity: "idle", canonical_domain: nil>
+irb(main):035:0> sd.searchgov_urls.ok.count
+=> 14354
+irb(main):036:0> sd.searchgov_urls.ok.in_batches.update_all(enqueued_for_reindex: true)
+=> 14354
+irb(main):037:0> sd.index_urls
+Enqueued SearchgovDomainIndexerJob (Job ID: f10f6b56-a3d7-461c-a9d2-af015d1e3de2) to Resque(searchgov) with arguments: {:searchgov_domain=>#<GlobalID:0x000000000b4ce900 @uri=#<URI::GID gid://usasearch/SearchgovDomain/1356>>, :delay=>2}
+```
+
 # How to promote a list of URLs
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, run:
