@@ -82,7 +82,7 @@ $ bundle exec rake searchgov:promote[/home/search/crawls/demotion_list.csv,false
 Note: Super admins can now add domains via the [Search.gov Domains page](https://search.usa.gov/admin/searchgov_domains). Newly added domains will automatically have their sitemaps indexed, if they are listed on `robots.txt` OR located at `whatever.gov/sitemap.xml` or `whatever.gov/sitemap_index.xml`.
 ```ruby
 > searchgov_domain = SearchgovDomain.find_by(domain: 'www.foo.gov')
-> searchgov_domain.index_sitemap
+> searchgov_domain.index_sitemaps
 ```
 
 ### Index sitemaps for all domains
