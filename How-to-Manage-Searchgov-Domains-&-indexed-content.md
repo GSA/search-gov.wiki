@@ -28,6 +28,7 @@ $ bundle exec rails c
 Create and index the SearchgovUrl records:
 ```ruby
 filepath = '/path/to/your/file/file.csv'
+domain = 'whatever.gov' # the domain of the URLs in the file to be indexed
 
 CSV.foreach(filepath) do |row|
   url = row[0] #or the appropriate column
@@ -38,7 +39,7 @@ rescue => e
 end
 
 # kick off indexing those URLs
-sd = SearchgovDomain.find_by(domain: 'whatever.gov')
+sd = SearchgovDomain.find_by(domain: domain)
 
 # if the sd.activity is already 'indexing', you are done;
 # the new URLs will automatically be indexed.
