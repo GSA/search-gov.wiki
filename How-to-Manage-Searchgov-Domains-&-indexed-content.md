@@ -137,6 +137,13 @@ Domain deletion may involve the deletion of hundreds of thousands of `SearchgovU
 > SearchgovDomainDestroyerJob.perform_later(searchgov_domain: searchgov_domain)
 ```
 
+There are several ways to monitor a domain deletion job:
+* In the console, run searchgov_domain.reload.urls_count. For a while, that count will drop, and eventually it will error, because the domain will no longer exist.
+* Check the URLs count/ domain existence of that domain in https://search.usa.gov/admin/searchgov_domains
+* Run the job synchronously in the console with `perform_now` instead of `perform_later`. (Note: you will see failures for many URLs. This is expected, as we make a DELETE request for every URL, not just the indexed ones, just in case something is out of sync between the Rails DB and the I14y index.)
+
+The deletion job for very large domains (hundreds of thousands of URLs) may time out. If that occurs, you will need to run the destroyer job multiple times. A ticket to resolve this is [in the backlog](https://cm-jira.usa.gov/browse/SRCH-873).
+
 # How to check HTML/web document parsing
 Need to verify what data we're extracting from a web page or document? You just need the URL and/or an HTML snippet:
 
