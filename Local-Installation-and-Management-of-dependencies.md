@@ -1,3 +1,5 @@
+As mentioned in the README, we recommend using Docker for installing and running dependencies. The instructions below are based on our older workflow, requiring local installation of each package and service.
+
 ## Ruby
 
 We recommend using [RVM](https://rvm.io/) to install and manage local Rubies. You will need the version of Ruby specified in `.ruby-version`. Verify that your path points to the correct version of Ruby:
