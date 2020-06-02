@@ -1,4 +1,4 @@
-Usasearch uses the [VCR gem](https://github.com/vcr/vcr) to record and play back API responses in tests. 
+search-gov uses the [VCR gem](https://github.com/vcr/vcr) to record and play back API responses in tests. 
 
 # Configuration
 VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in `spec/support/vcr_setup.rb` and `features/support/vcr_setup.rb` (at some point, those files should be consolidated).
