@@ -168,3 +168,26 @@ you may need to overwrite the symbolic link.
     
     $ brew link --overwrite phantomjs198
 
+## Asynchronous tasks
+Several long-running tasks have been moved to the background for processing via Resque. Here is how to see this in
+action on your local machine, assuming you have installed the Redis server.
+
+1. Run the redis-server
+
+    % redis-server
+
+1. Launch the Sinatra app to see the queues and jobs
+
+    % resque-web ./lib/setup_resque.rb
+
+1. In your admin center, create a SAYT suggestion "delete me". Now create a SAYT filter on the word "delete":
+
+    <http://localhost:3000/admin/>
+
+1. Look in the Resque web queue to see the job enqueued.
+
+1. Start a Resque worker to run the job:
+
+    % QUEUE=* rake environment resque:work
+
+At this point, you should see the queue empty in Resque web, and the suggestion "delete me" should be gone from the sayt_suggestions table.
