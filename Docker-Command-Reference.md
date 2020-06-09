@@ -34,7 +34,16 @@ List containers:
 
     $ docker-compose ps
 
+List images:
+
+    $ docker image ls
+
 List networks:
 
     $ docker network ls
 
+# Housekeeping
+
+Remove stopped containers, dangling images, unused networks, etc.
+
+    $ docker system prune
