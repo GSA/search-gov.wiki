@@ -46,6 +46,10 @@ List networks:
 
     $ docker network ls
 
+View Docker disk usage:
+
+    $ docker system df --verbose
+
 # Housekeeping
 
 Remove stopped containers, dangling images, unused networks, etc.
