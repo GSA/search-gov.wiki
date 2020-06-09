@@ -55,3 +55,7 @@ View Docker disk usage:
 Remove stopped containers, dangling images, unused networks, etc.
 
     $ docker system prune
+
+Purge data stored in Docker volumes:
+
+    $ docker-compose down -v
