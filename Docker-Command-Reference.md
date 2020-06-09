@@ -20,6 +20,10 @@ Execute a command in a running container:
 
     $ docker-compose exec app ...
 
+Access the Rails console:
+
+    $ docker-compose exec app bundle exec rails c
+
 # General info
 
 View stats on running containers:
