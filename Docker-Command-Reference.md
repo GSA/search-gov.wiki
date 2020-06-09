@@ -24,6 +24,10 @@ Access the Rails console:
 
     $ docker-compose exec app bundle exec rails c
 
+Fire up a bash shell within a container:
+
+    $ docker-compose exec app bash
+
 # General info
 
 View stats on running containers:
