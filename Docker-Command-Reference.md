@@ -59,3 +59,8 @@ Remove stopped containers, dangling images, unused networks, etc.
 Purge data stored in Docker volumes:
 
     $ docker-compose down -v
+
+# Troubleshooting
+
+## Container exited with code 137
+Exit code 137 indicates that a container was killed after it ran out of memory. This can usually be resolved by increasing the memory allotted to your Docker containers (in Docker Desktop: Preferences > Resources > Advanced).
