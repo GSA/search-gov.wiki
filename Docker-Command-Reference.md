@@ -61,7 +61,7 @@ Remove stopped containers, dangling images, unused networks, etc.
 ## Container exited with code 137
 Exit code 137 indicates that a container was killed after it ran out of memory. This can usually be resolved by increasing the memory allotted to your Docker containers (in Docker Desktop: Preferences > Resources > Advanced).
 
-## Rebuild everything from scratch
+## Burn it all down and start from scratch
 
 NOTE: The commands below will take quite a while to run. Use only when under extreme duress.
 
