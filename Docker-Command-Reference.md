@@ -56,10 +56,6 @@ Remove stopped containers, dangling images, unused networks, etc.
 
     $ docker system prune
 
-Purge data stored in Docker volumes:
-
-    $ docker-compose down -v
-
 # Troubleshooting
 
 ## Container exited with code 137
@@ -67,7 +63,10 @@ Exit code 137 indicates that a container was killed after it ran out of memory. 
 
 ## Rebuild everything from scratch
 
-NOTE: The commands below will take quite a while to run.
+NOTE: The commands below will take quite a while to run. Use only when under extreme duress.
+
+    # Purge data stored in Docker volumes:
+    $ docker-compose down -v
 
     # Recreate the images w/o using caches
     $ docker-compose build --no-cache 
