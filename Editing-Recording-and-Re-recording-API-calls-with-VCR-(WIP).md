@@ -3,13 +3,6 @@ search-gov uses the [VCR gem](https://github.com/vcr/vcr) to record and play bac
 # Configuration
 VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in `spec/support/vcr_setup.rb` and `features/support/vcr_setup.rb` (at some point, those files should be consolidated).
 
-# Tika 
-We use [Apache Tika](https://tika.apache.org/) for parsing PDF, Excel, and other application document files. To use Tika locally and record interactions in your specs, you'll need to install it and run the Tika REST server:
-```
-> brew install tika
-> tika-rest-server
-```
-
 # Re-recording cassettes
 ## Basic Usage
 Currently, most cassettes are not re-recorded. Bing-related spec cassettes are re-recorded every two months (`vcr: { re_record_interval: 2.months }`). When the cassettes have expired, you can update them using the following process:
