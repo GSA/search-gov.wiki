@@ -19,7 +19,7 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 ```
 
 # How to bulk index a list of URLs
-1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. Add your CSV list of URLs to the `/home/search/dev_stuff/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, fire up the rails console:
 ```
 $ bundle exec rails c
