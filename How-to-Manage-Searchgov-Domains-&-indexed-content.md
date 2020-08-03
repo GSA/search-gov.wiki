@@ -144,6 +144,14 @@ There are several ways to monitor a domain deletion job:
 
 The deletion job for very large domains (hundreds of thousands of URLs) may time out. If that occurs, you will need to run the destroyer job multiple times. A ticket to resolve this is [in the backlog](https://cm-jira.usa.gov/browse/SRCH-873).
 
+# How to pause indexing for a given domain
+Hack alert! We do not yet have a clean way to pause indexing for a domain, so for now, the solution is to set the domain's `status` to anything other than `200 OK`, and set the `activity` back to `idle`:
+
+```ruby
+searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
+sd.update!(status: 'temporarily pausing indexing', activity: 'idle')
+```
+
 # How to check HTML/web document parsing
 Need to verify what data we're extracting from a web page or document? You just need the URL and/or an HTML snippet:
 
