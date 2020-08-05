@@ -149,7 +149,7 @@ Hack alert! We do not yet have a clean way to pause indexing for a domain, so fo
 
 ```ruby
 searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
-sd.update!(status: 'temporarily pausing indexing', activity: 'idle')
+sd.update!(status: 'temporarily pausing indexing - Jane Doe, 8/5/20', activity: 'idle')
 ```
 
 # How to check HTML/web document parsing
