@@ -56,6 +56,11 @@ Remove stopped containers, dangling images, unused networks, etc.
 
     $ docker system prune
 
+Remove a container AND its data volumes (useful for re-creating an Elasticsearch cluster:
+
+    $ docker-compose rm -f elasticsearch6
+    $ docker volume rm search-gov_es_6_data
+
 # Troubleshooting
 
 ## Container exited with code 137
