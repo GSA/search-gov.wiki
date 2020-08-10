@@ -56,10 +56,34 @@ Remove stopped containers, dangling images, unused networks, etc.
 
     $ docker system prune
 
-Remove a container AND its data volumes (useful for re-creating an Elasticsearch cluster:
+## Recreate an Elasticsearch cluster (useful for restarting a trial license)
 
-    $ docker-compose rm -f elasticsearch6
-    $ docker volume rm search-gov_es_6_data
+1. Shut everything down:
+
+    `$ docker-compose down (or Ctrl-C)`
+    
+1. Force-remove the relevant Elasticsearch container:
+
+    `$ docker-compose rm -f elasticsearch6`
+    
+1. Remove the relevant Elasticsearch volume:
+
+    `$ docker volume rm search-gov_es_6_data`
+    
+1. Start everything up again:
+
+    `$ docker-compose up`
+    
+1. Verify that a new license has been applied:
+
+    `$ curl localhost:9268/_license
+    {
+      "license" : {
+        "status" : "active",
+        "type" : "trial",
+        ...
+      }
+    }`
 
 # Troubleshooting
 
