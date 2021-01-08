@@ -148,7 +148,7 @@ In general, we should avoid manually deleting URLs unless absolutely necessary. 
 
 ```
 searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
-searchgov_domain.searchgov_urls.not_ok.where(last_crawl_status: '404').find_each{ |su| su.destroy }
+searchgov_domain.searchgov_urls.where(last_crawl_status: '404').find_each{ |su| su.destroy }
 ```  
 
 # How to pause indexing for a given domain
