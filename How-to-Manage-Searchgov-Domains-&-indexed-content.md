@@ -50,18 +50,13 @@ sd.index_urls
 NOTE: There is a `bulk_index` rake task that should not be used until it's updated to simply create the URLs (as above), but not fetch them: https://www.pivotaltracker.com/story/show/157270274
 
 # How to re-index all URLs for a domain
-We automatically re-fetch and re-index all URLs every 30 days. However, sometimes a site admin will make a bulk change to the pages on their site, such as changing metadata or page structure, and they will request that we re-index their site. To do this, we need to set all their indexed URLs to `enqueued_for_reindex = true`, and kick off indexing. Example:
+We automatically re-fetch and re-index all URLs every 30 days. However, sometimes a site admin will make a bulk change to the pages on their site, such as changing metadata or page structure, and they will request that we re-index their site. The "Reindex" button on the Searchgov Domains page in Super Admin will:
 
-```
-> sd = SearchgovDomain.find_by(domain: 'oig.hhs.gov')
-=> #<SearchgovDomain id: 1356, domain: "oig.hhs.gov", clean_urls: true, status: "200 OK", urls_count: 15203, unfetched_urls_count: 0, created_at: "2018-11-15 01:00:28", updated_at: "2019-10-25 13:23:35", scheme: "https", activity: "idle", canonical_domain: nil>
+* set all their indexed URLs to be re-fetched (`enqueued_for_reindex = true`)
+* pull new sitemap URLs
+* kick off indexing
 
-irb(main):036:0> sd.searchgov_urls.ok.in_batches.update_all(enqueued_for_reindex: true)
-=> 14354
-
-# Pick up their updated sitemap & kick off indexing
-irb(main):037:0> sd.index_sitemaps 
-```
+It does NOT delete any URLs. Any URLs that now redirected or return 404's will automatically be removed from our search index in the process of re-fetching. (If for some reason you need to force a mass-deletion of URLs, see below.)
 
 # How to promote a list of URLs
 1. Add your CSV list of URLs to the `/home/search/crawls/` directory
@@ -147,6 +142,14 @@ There are several ways to monitor a domain deletion job:
 * Run the job synchronously in the console with `perform_now` instead of `perform_later`. (Note: you will see failures for many URLs. This is expected, as we make a DELETE request for every URL, not just the indexed ones, just in case something is out of sync between the Rails DB and the I14y index.)
 
 The deletion job for very large domains (hundreds of thousands of URLs) may time out. If that occurs, you will need to run the destroyer job multiple times. A ticket to resolve this is [in the backlog](https://cm-jira.usa.gov/browse/SRCH-873).
+
+# How to delete a given set of URLs
+In general, we should avoid manually deleting URLs unless absolutely necessary. A fetch of an erroring URL automatically removes it from our search index. However, we occasionally want to mass delete a set of URLs (such as when a large domain updates their website, resulting in a prohibitive number of URLs 404'ing). In such cases, we can delete them via the console. (NOTE: searchgov_url.destroy includes a callback to remove the URL from our search index via the I14y API. This can be time-consuming, but it's safer to ensure we've removed the URL from our search index, even for `not_ok` URLs.) Example:
+
+```
+searchgov_domain = SearchgovDomain.find_by(domain: 'foo.gov')
+searchgov_domain.searchgov_urls.not_ok.where(last_crawl_status: '404').find_each{ |su| su.destroy }
+```  
 
 # How to pause indexing for a given domain
 Hack alert! We do not yet have a clean way to pause indexing for a domain, so for now, the solution is to set the domain's `status` to anything other than `200 OK`, and set the `activity` back to `idle`:
