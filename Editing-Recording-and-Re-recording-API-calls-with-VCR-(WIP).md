@@ -7,7 +7,7 @@ VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in
 * `features/support/vcr_setup.rb` - cucumber-specific config
 
 # Recording new cassettes
-When running specs locally, if you see new files pop up in spec/vcr_cassettes/, or features/vcr_cassettes/ that’s an indication that we’ve made and recorded requests. At that point, you should either (in order of preference):
+When running specs locally, if you see new files pop up in `spec/vcr_cassettes/`, or `features/vcr_cassettes/`, that indicates that we’ve made and recorded requests. At that point, you should either (in order of preference):
 * tweak the spec/feature to avoid making unnecessary requests
 * stub the request with [Webmock](https://github.com/bblimke/webmock)
 * commit the cassettes so that VCR can stub the response in future test runs
