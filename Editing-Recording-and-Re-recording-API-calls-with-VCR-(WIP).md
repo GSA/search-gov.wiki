@@ -1,4 +1,4 @@
-search-gov uses the [VCR gem](https://github.com/vcr/vcr) to record and play back API responses in tests. 
+search-gov uses the [VCR gem](https://github.com/vcr/vcr) to record and play back API and other web responses in tests. 
 
 # Configuration
 VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in:
@@ -6,16 +6,21 @@ VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in
 * `spec/support/vcr_setup.rb` - RSpec-specific config
 * `features/support/vcr_setup.rb` - cucumber-specific config
 
+# Recording new cassettes
+When running specs locally, if you see new files pop up in spec/vcr_cassettes/, or features/vcr_cassettes/ that’s an indication that we’ve made and recorded requests. At that point, you should either (in order of preference):
+* tweak the spec/feature to avoid making unnecessary requests
+* stub the request with [Webmock](https://github.com/bblimke/webmock)
+* commit the cassettes so that VCR can stub the response in future test runs
+
 # Re-recording cassettes
 ## Basic Usage
-Currently, most cassettes are not re-recorded. Bing-related spec cassettes are re-recorded every two months (`vcr: { re_record_interval: 2.months }`). When the cassettes have expired, you can update them using the following process:
+Currently, cassettes are not automatically re-recorded. If necessary, you can update them using the following process:
 
-First, checkout the master branch of [I14y](https://github.com/gsa/i14y) and run the server in test mode (required for the cucumber tests that hit the i14y server):  
+Remove some or all of the existing cassettes:
+`$ rm -rf spec/vcr_cassettes features/vcr_cassettes`
+
+Checkout the master branch of [I14y](https://github.com/gsa/i14y) and run the server in test mode (required for the cucumber tests that hit the i14y server):  
 `$ RAILS_ENV=test rails s -p 8081`
-
-Run the tika server (TODO: don't re-record Tika requests - specs using Tika should probably use a shared Tika cassette with no `re_record_interval`):
-
-`$ tika-rest-server`
 
 Then, switch to usasearch and create a new branch from master:  
 `$ git checkout -b cassettes/{date_today}`
@@ -35,13 +40,6 @@ modified:   spec/vcr_cassettes/api_bing_docs_search_run/when_enable_highlighting
 If your tests have passed, you can commit and push your updated cassettes.
 
 If your tests have NOT passed, refer to the Gotchas/Debugging sections below.
-
-## Force re-recording
-You may want to re-record some or all of the cassettes before they expire. There are two ways to do this:
-1. You can `rm`/`rm -rf` the cassette YAML file(s) to be re-recorded, then run the test(s).
-2. You can tweak the `re_record_interval` in the `vcr_setup.rb` for the test suite you're working on, dropping it to a time interval that will expire the cassettes. Remember to change it back to the default `2.months` when you are done recording.
-
-NOTE: There is an [outstanding bug](https://github.com/vcr/vcr/issues/662) that results in old, unused recordings tricking VCR into thinking that a cassette is expired, and thus recording a new interaction each time the test is run. If this occurs, simply delete the cassette file and run the test again.
 
 # Gotchas
 
