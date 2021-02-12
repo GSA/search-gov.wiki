@@ -17,6 +17,7 @@ When running specs locally, if you see new files pop up in `spec/vcr_cassettes/`
 Currently, cassettes are not automatically re-recorded. If necessary, you can update them using the following process:
 
 Remove some or all of the existing cassettes:
+
 `$ rm -rf spec/vcr_cassettes features/vcr_cassettes`
 
 Checkout the master branch of [I14y](https://github.com/gsa/i14y) and run the server in test mode (required for the cucumber tests that hit the i14y server):  
