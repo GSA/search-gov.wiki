@@ -1,7 +1,10 @@
 search-gov uses the [VCR gem](https://github.com/vcr/vcr) to record and play back API responses in tests. 
 
 # Configuration
-VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in `spec/support/vcr_setup.rb` and `features/support/vcr_setup.rb` (at some point, those files should be consolidated).
+VCR is [configured](https://relishapp.com/vcr/vcr/v/3-0-3/docs/configuration) in:
+* `spec/support/shared_vcr_setup.rb` - shared config for RSpec & cucumber
+* `spec/support/vcr_setup.rb` - RSpec-specific config
+* `features/support/vcr_setup.rb` - cucumber-specific config
 
 # Re-recording cassettes
 ## Basic Usage
