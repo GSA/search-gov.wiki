@@ -18,6 +18,23 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 > sd.index_sitemaps
 ```
 
+# How to "Un-Stick" a Domain
+If the domain indexing process dies due to a bug or other issue, you can often "un-stick" the stuck domain by performing the following steps:
+
+1. Determine that the domain is stuck (returning a '200', has unfetched URLs, but no URLs have been fetched for a suspiciously long time):
+```ruby
+pp sd = SearchgovDomain.find_by(domain: 'www.census.gov')
+
+if sd.check_status = '200 OK' && sd.activity == 'indexing' && sd.searchgov_urls.fetch_required.any? && sd.searchgov_urls
+  last_crawled_at = sd.searchgov_urls.maximum(:last_crawled_at)
+  
+  if last_crawled_at && last_crawled_at < 6.hours.ago
+    sd.done_indexing!
+    sd.index_urls
+  end
+end
+```
+
 # How to bulk index a list of URLs
 ## ...the new-fashioned way, via Super Admin
 Visit the [Bulk Search.gov URL Upload](https://search.usa.gov/admin/bulk_url_upload) page and follow the instructions.
