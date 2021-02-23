@@ -19,6 +19,10 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 ```
 
 # How to bulk index a list of URLs
+## ...the new-fashioned way, via Super Admin
+Visit the [Bulk Search.gov URL Upload](https://search.usa.gov/admin/bulk_url_upload) page and follow the instructions.
+
+## ...the old-fashioned way, via the console
 1. Add your CSV list of URLs to the `/home/search/dev_stuff/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, fire up the rails console:
 ```
@@ -46,8 +50,6 @@ sd = SearchgovDomain.find_by(domain: domain)
 # If the 'activity' is 'idle', kick off the indexing:
 sd.index_urls
 ```
-
-NOTE: There is a `bulk_index` rake task that should not be used until it's updated to simply create the URLs (as above), but not fetch them: https://www.pivotaltracker.com/story/show/157270274
 
 # How to re-index all URLs for a domain
 We automatically re-fetch and re-index all URLs every 30 days. However, sometimes a site admin will make a bulk change to the pages on their site, such as changing metadata or page structure, and they will request that we re-index their site. The "Reindex" button on the Searchgov Domains page in Super Admin will:
