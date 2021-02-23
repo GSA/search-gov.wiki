@@ -21,10 +21,10 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 # How to "Un-Stick" a Domain
 If the domain indexing process dies due to a bug or other issue, you can often "un-stick" the stuck domain by performing the following steps:
 
-1. Determine that the domain is stuck (returning a '200', has unfetched URLs, but no URLs have been fetched for a suspiciously long time):
 ```ruby
 pp sd = SearchgovDomain.find_by(domain: 'www.census.gov')
 
+# Ensure that the domain is actually stuck (returning a '200', has unfetched URLs, but no URLs have been fetched for a suspiciously long time)
 if sd.check_status = '200 OK' && sd.activity == 'indexing' && sd.searchgov_urls.fetch_required.any? && sd.searchgov_urls
   last_crawled_at = sd.searchgov_urls.maximum(:last_crawled_at)
   
