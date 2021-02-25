@@ -126,25 +126,7 @@ If for some reason you need to extract the URLs from a sitemap manually, you can
 ```ruby
 sitemap_url = 'https://whatever.gov/whatever_sitemap.xml'
 
-sitemap = HTTP.get(sitemap_url).to_s ; nil
-
-# extract the sitemap entries
-entries = Saxerator.parser(sitemap).within('urlset').for_tag('url') ; nil
-
-# create the SearchgovUrl records
-entries.each do |entry|
-  url = entry['loc'].strip
-  SearchgovUrl.find_or_create_by!(url: url).tap do |su|
-    su.update(lastmod: entry['lastmod'])
-  end
-  puts "Created or updated #{url}".green
-rescue => e
-  puts "Failed to create #{url}: #{e}".red
-end
-
-# trigger domain indexing
-sd = SearchgovDomain.find_by(domain: 'whatever.gov')
-sd.index_urls!
+SitemapIndexer.new(sitemap_url: sitemap_url).index
 ```
 For additional options, refer to the [sitemaps gem documentation](https://github.com/lygaret/sitemaps).
 
