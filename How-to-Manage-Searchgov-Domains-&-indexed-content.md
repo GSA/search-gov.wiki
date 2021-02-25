@@ -128,7 +128,6 @@ sitemap_url = 'https://whatever.gov/whatever_sitemap.xml'
 
 SitemapIndexer.new(sitemap_url: sitemap_url).index
 ```
-For additional options, refer to the [sitemaps gem documentation](https://github.com/lygaret/sitemaps).
 
 # How to delete a domain
 Domain deletion may involve the deletion of hundreds of thousands of `SearchgovUrl` records, as well as the corresponding indexed documents in ElasticSearch. Deletion of that data can take a very long time, so `SearchgovDomain` records should be deleted via a job:
