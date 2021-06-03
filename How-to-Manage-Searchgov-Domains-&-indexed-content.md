@@ -55,10 +55,12 @@ CSV.foreach(filepath) do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create!(url: url)
   puts "Created #{url}".green
-rescue ActiveRecord::RecordInvalid
-  puts "Already exists: #{url}".green
 rescue => e
-  puts "Error processing #{url}: #{e}".red
+  if e.message == "Validation failed: Url has already been taken"
+    puts "Already exists: #{url}"
+  else
+    puts "Error processing #{url}: #{e}".red
+  end
 end
 
 # kick off indexing those URLs
