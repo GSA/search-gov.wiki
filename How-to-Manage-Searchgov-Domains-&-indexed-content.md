@@ -40,6 +40,7 @@ end
 Visit the [Bulk Search.gov URL Upload](https://search.usa.gov/admin/bulk_url_upload) page and follow the instructions.
 
 ## ...the old-fashioned way, via the console
+1. Ensure your CSV is properly delimited. If any urls include commas, they must be double-quoted.
 1. Add your CSV list of URLs to the `/home/search/dev_stuff/crawls/` directory
 1. In the `/home/search/usasearch/current` directory, fire up the rails console:
 ```
