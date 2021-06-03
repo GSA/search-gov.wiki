@@ -55,6 +55,8 @@ CSV.foreach(filepath) do |row|
   url = row[0] #or the appropriate column
   SearchgovUrl.create!(url: url)
   puts "Created #{url}".green
+rescue ActiveRecord::RecordInvalid
+  puts "Already exists: #{url}".green
 rescue => e
   puts "Error processing #{url}: #{e}".red
 end
