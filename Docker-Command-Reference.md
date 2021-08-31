@@ -4,29 +4,29 @@ Below are some basic Docker commands. More complete information is available on 
 
 Create and run the search-gov app and all its required services in containers:
 
-    $ docker-compose up
+    $ docker compose up
 
 Stop and remove containers and networks:
 
-    $ docker-compose down
+    $ docker compose down
 
 Restart the a service:
 
-    $ docker-compose restart app
+    $ docker compose restart app
 
 # Running commmands in containers
 
 Execute a command in a running container:
 
-    $ docker-compose exec app ...
+    $ docker compose exec app ...
 
 Access the Rails console:
 
-    $ docker-compose exec app bundle exec rails c
+    $ docker compose exec app bundle exec rails c
 
 Fire up a bash shell within a container:
 
-    $ docker-compose exec app bash
+    $ docker compose exec app bash
 
 # General info
 
@@ -36,7 +36,7 @@ View stats on running containers:
 
 List containers:
 
-    $ docker-compose ps
+    $ docker compose ps
 
 List images:
 
@@ -60,11 +60,11 @@ Remove stopped containers, dangling images, unused networks, etc.
 
 1. Shut everything down:
 
-    `$ docker-compose down (or Ctrl-C)`
+    `$ docker compose down (or Ctrl-C)`
     
 1. Force-remove the relevant Elasticsearch container:
 
-    `$ docker-compose rm -f elasticsearch6`
+    `$ docker compose rm -f elasticsearch6`
     
 1. Remove the relevant Elasticsearch volume:
 
@@ -72,7 +72,7 @@ Remove stopped containers, dangling images, unused networks, etc.
     
 1. Start everything up again:
 
-    `$ docker-compose up`
+    `$ docker compose up`
     
 1. Verify that a new license has been applied:
 
@@ -95,10 +95,10 @@ Exit code 137 indicates that a container was killed after it ran out of memory. 
 NOTE: The commands below will take quite a while to run. Use only when under extreme duress.
 
     # Purge data stored in Docker volumes:
-    $ docker-compose down -v
+    $ docker compose down -v
 
     # Recreate the images w/o using caches
-    $ docker-compose build --no-cache 
+    $ docker compose build --no-cache 
 
     # Recreate containers
-    $ docker-compose up --force-recreate
+    $ docker compose up --force-recreate
