@@ -121,8 +121,8 @@ If you aren't using Homebrew to install and configure Elasticsearch, follow the 
 
 We're using the Redis key-value store for caching, queue workflow via Resque, and some analytics. Download and install the Redis server:
 
-<http://redis.io/download>
-<http://redis.io/topics/quickstart>
+* http://redis.io/download
+* http://redis.io/topics/quickstart
 
 Verify that redis-server is in your path
 
