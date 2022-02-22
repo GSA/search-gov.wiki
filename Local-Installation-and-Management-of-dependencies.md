@@ -53,6 +53,8 @@ You may need to reinstall the mysql2 gem if you changed your MySQL version:
     gem uninstall mysql2
     bundle install
 
+Refer to [Gem Installation gotchas and solutions](https://github.com/GSA/search-gov/wiki/Gem-Installation-gotchas-and-solutions#mysql2) for tips on installing the mysql2 gem.
+
 Create and setup your development and test databases. The database.yml file assumes you have a local MySQL database server up and running, accessible from user 'root' with no password.
 
     $ rake db:setup
@@ -77,8 +79,6 @@ The output should include:
 ```
 Server version: 5.6.<x> Homebrew
 ```
-
-Refer to [Gem Installation gotchas and solutions](https://github.com/GSA/search-gov/wiki/Gem-Installation-gotchas-and-solutions#mysql2) for tips on installing the mysql2 gem.
     
 ## Elasticsearch
 
