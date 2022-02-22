@@ -78,11 +78,7 @@ The output should include:
 Server version: 5.6.<x> Homebrew
 ```
 
-It may also help to specify the Homebrew directories when reinstalling the `mysql2` gem:
-```
-$ gem uninstall mysql2
-$ gem install mysql2 -v '0.3.11' --   --with-mysql-lib=$(brew --prefix mysql56)/lib   --with-mysql-dir=$(brew --prefix mysql56)   --with-mysql-config=$(brew --prefix mysql56)/bin/mysql_config   --with-mysql-include=$(brew --prefix mysql56)/include
-```
+Refer to [Gem Installation gotchas and solutions](https://github.com/GSA/search-gov/wiki/Gem-Installation-gotchas-and-solutions#mysql2) for tips on installing the mysql2 gem.
     
 ## Elasticsearch
 
