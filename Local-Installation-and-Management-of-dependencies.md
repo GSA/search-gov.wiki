@@ -57,8 +57,8 @@ Refer to [Gem Installation gotchas and solutions](https://github.com/GSA/search-
 
 Create and setup your development and test databases. The database.yml file assumes you have a local MySQL database server up and running, accessible from user 'root' with no password.
 
-    $ rake db:setup
-    $ rake db:test:prepare
+    $ rails db:setup
+    $ rails db:test:prepare
 
 ### Troubleshooting your database setup
 
