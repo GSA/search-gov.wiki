@@ -148,26 +148,6 @@ We use Imagemagick to identify some image properties. It can also be installed w
 
     $ brew install imagemagick
 
-# Tests
-
-We use poltergeist gem to test Javascript. This gem depends on PhantomJS.
-
-Download and install PhantomJS:
-
-<http://phantomjs.org/download.html>
-
-It can also be installed with Homebrew on a Mac.
-
-    $ brew tap homebrew/cask
-
-    $ brew cask install phantomjs
-
-If you see ```Error: The `brew link` step did not complete successfully``` when installing phantomjs, 
-
-you may need to overwrite the symbolic link.
-    
-    $ brew link --overwrite phantomjs198
-
 ## Asynchronous tasks
 Several long-running tasks have been moved to the background for processing via Resque. Here is how to see this in
 action on your local machine, assuming you have installed the Redis server.
