@@ -31,30 +31,21 @@ For Rails 5, we use bundler; you should be able to get all the rest of the gems 
 
 ## Database
 
-Install MySQL 5.6.x using Homebrew:
+Install MySQL 5.7.x using Homebrew:
 ```
 $ brew update
 $ brew search mysql
 ```
-The output should include `mysql@5.6` listed under `Formulae`.
+The output should include `mysql@5.7` listed under `Formulae`.
 ```
-$ brew install mysql56
+$ brew install mysql@5.7
 ```
 
 Follow the instructions provided by Homebrew during installation.
 
-Add the following to your database server's my.cnf file (normally located at `/usr/local/etc/my.cnf`):
-
-```
-[mysqld]
-innodb_strict_mode = ON
-innodb_large_prefix = ON
-innodb_file_format = Barracuda
-```
-
 Start or restart MySQL:
 ```
-$ brew services start mysql56
+$ brew services start mysql@5.7
 ```
 
 You may need to reinstall the mysql2 gem if you changed your MySQL version:
@@ -62,7 +53,7 @@ You may need to reinstall the mysql2 gem if you changed your MySQL version:
     gem uninstall mysql2
     bundle install
 
-Create and setup your development and test databases. The database.yml file assumes you have a local database server up and running (MySQL 5.6.x), accessible from user 'root' with no password.
+Create and setup your development and test databases. The database.yml file assumes you have a local MySQL database server up and running, accessible from user 'root' with no password.
 
     $ rake db:setup
     $ rake db:test:prepare
@@ -71,10 +62,10 @@ Create and setup your development and test databases. The database.yml file assu
 
 Problems may arise if you have multiple versions of MySQL installed, or if you have installed MySQL via the OSX installer instead of or in addition to Homebrew. Below are some troubleshooting steps:
 
-Verify that you are running the Homebrew-installed version of MySQL (as indicated by the `/usr/local/opt/mysql@5.6` directory):
+Verify that you are running the Homebrew-installed version of MySQL (as indicated by the `/usr/local/opt/mysql@5.7` directory):
 ```
 $ ps -ef | grep mysql
-  502 26965     1   0 12:23PM ??         0:00.04 /bin/sh /usr/local/opt/mysql@5.6/bin/mysqld_safe --bind-address=127.0.0.1 --datadir=/usr/local/var/mysql
+  502 26965     1   0 12:23PM ??         0:00.04 /bin/sh /usr/local/opt/mysql@5.7/bin/mysqld_safe --bind-address=127.0.0.1 --datadir=/usr/local/var/mysql
 ```
 
 Verify that Rails is using the Homebrew version:
