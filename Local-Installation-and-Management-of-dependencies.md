@@ -92,6 +92,8 @@ To check settings and directory locations:
 
     $ curl "localhost:9200/_nodes/settings?pretty=true"
 
+**Elasticsearch uses port 9200 by default. You will need to update config/secrets.yml to specify port 9200 instead of 9268 for the custom indices and analytics.**
+
 To change the defaults, like number of shards/replicas, edit this file:
 
     $ sudo vi /usr/local/Cellar/elasticsearch/6.8.8/libexec/config/elasticsearch.yml
