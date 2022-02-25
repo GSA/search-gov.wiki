@@ -83,14 +83,14 @@ We automatically re-fetch and re-index all URLs every 30 days. However, sometime
 It does NOT delete any URLs. Any URLs that now redirected or return 404's will automatically be removed from our search index in the process of re-fetching. (If for some reason you need to force a mass-deletion of URLs, see below.)
 
 # How to promote a list of URLs
-1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. Add your CSV list of URLs to the `/home/search/crawls/` directory (the `crawls` directory may need to be created as it is periodically blown away)
 1. In the `/home/search/usasearch/current` directory, run:
 ```
 $ bundle exec rake searchgov:promote[/home/search/crawls/promotion_list.csv]
 ```
 
 # How to demote a list of URLs
-1. Add your CSV list of URLs to the `/home/search/crawls/` directory
+1. Add your CSV list of URLs to the `/home/search/crawls/` directory (the `crawls` directory may need to be created as it is periodically blown away)
 1. In the `/home/search/usasearch/current` directory, run:
 ```
 $ bundle exec rake searchgov:promote[/home/search/crawls/demotion_list.csv,false]
