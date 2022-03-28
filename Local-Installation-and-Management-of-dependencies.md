@@ -1,4 +1,4 @@
-As mentioned in the README, we recommend using Docker for installing and running dependencies. The instructions below are based on our older workflow, requiring local installation of each package and service.
+USE THIS DOCUMENT AT YOUR OWN RISK! This document is likely to contain outdated information. As mentioned in the README, we recommend using Docker for installing and running dependencies. The instructions below are based on our older workflow, requiring local installation of each package and service. 
 
 ## Ruby
 
