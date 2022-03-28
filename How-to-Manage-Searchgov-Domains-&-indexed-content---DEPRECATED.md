@@ -1,3 +1,5 @@
+THIS DOCUMENT IS DEPRECATED! These how-tos have been moved to Confluence: https://cm.usa.gov/confluence/display/SRCH/How+to+Manage+Searchgov+Domains+and+Indexed+Content
+
 # How to index a new domain
 - With [Resque](https://github.com/GSA/search-gov#asynchronous-tasks) running, add a new domain on the [Search.gov Domains super admin page](http://localhost:3000/admin/searchgov_domains).
 - The `SearchgovDomainPreparerJob` will run in the background to set the domain scheme and status, and enqueue the `SitemapIndexerJob` to index the sitemap urls. (Note, when testing, it helps to test a domain with a limited number of sitemap URLs, such as `search.gov`: https://search.gov/sitemap.xml)
