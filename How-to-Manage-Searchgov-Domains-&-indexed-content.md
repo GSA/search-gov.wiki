@@ -25,7 +25,7 @@ If the domain indexing process dies due to a bug or other issue, you can often "
 pp sd = SearchgovDomain.find_by(domain: 'www.census.gov')
 
 # Ensure that the domain is actually stuck (returning a '200', has unfetched URLs, but no URLs have been fetched for a suspiciously long time)
-if sd.check_status == '200 OK' && sd.activity == 'indexing' && sd.searchgov_urls.fetch_required.any? && sd.searchgov_urls
+if sd.check_status == '200 OK' && sd.activity == 'indexing' && sd.searchgov_urls.fetch_required.any?
   last_crawled_at = sd.searchgov_urls.maximum(:last_crawled_at)
   
   if last_crawled_at && last_crawled_at < 6.hours.ago
