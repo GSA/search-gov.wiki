@@ -4,7 +4,7 @@ Running into hiccups when running `bundle install`? Check the section below for 
 
 ## github-markdown
 
-### OSX (Catalina):
+### OSX (Catalina, Big Sur):
 ```
 gem install github-markdown -v '0.6.9' --source 'https://rubygems.org/' -- --with-cflags="-Wno-error=implicit-function-declaration"
 ```
@@ -19,7 +19,7 @@ gem install libv8 -v '3.16.14.19' -- --with-system-v8
 
 ## mysql2
 
-### OSX (Catalina):
+### OSX (Catalina, Big Sur):
 ```
 brew install mysql@5.7
 gem install mysql2 -v '0.5.3' -- --with-mysql-config=$(brew --prefix mysql@5.7)/bin/mysql_config --with-ldflags=-L/usr/local/opt/openssl/lib --with-cppflags=-I/usr/local/opt/openssl/include
