@@ -13,7 +13,7 @@ gem install github-markdown -v '0.6.9' --source 'https://rubygems.org/' -- --wit
 
 ### OSX (Catalina):
 ```
-brew upgrade v8
+brew install v8
 gem install libv8 -v '3.16.14.19' -- --with-system-v8
 ```
 
