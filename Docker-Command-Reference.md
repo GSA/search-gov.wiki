@@ -76,7 +76,7 @@ Remove stopped containers, dangling images, unused networks, etc.
     
 1. Verify that a new license has been applied:
 ```
-    $ curl localhost:9268/_license
+    $ curl localhost:9200/_license
     {
       "license" : {
         "status" : "active",
