@@ -2,13 +2,13 @@ For a general overview of i14y drawers, start with the
 [manual](https://search.gov/manual/i14y-drawers.html) and the
 [technical documentation](https://gsa.github.io/slate).
 
-If you need a local i14y Rails app to work with your usasearch Rails app, here's how to set that up. The usasearch app only needs to know the base URL of the i14y app, and that's configured in usasearch in `config/i14y.yml`. By default it expects the i14y url to be `http://localhost:8081`.
+If you need a local i14y Rails app to work with your search-gov Rails app, here's how to set that up. The search-gov app only needs to know the base URL of the i14y app, and that's configured in search-gov in `config/i14y.yml`. By default it expects the i14y url to be `http://localhost:8081`.
 
 ## i14y setup
 * Follow the instructions in the [i14y repo](https://github.com/gsa/i14y) to get i14y up and running
 * Start the i14y Rails server up on port 8081 with `bundle exec rails server -p 8081`
 
-## usasearch site setup
+## search-gov site setup
 * In super admin, enable the "Gets i14y results" setting for your site (or use the `i14y_enabled` seed site)
 * Go to the admin center for your site and go to Content -> i14y Drawers
 * Click "Add i14y Drawer", fill in a handle and description for your new drawer, and click "Add"
