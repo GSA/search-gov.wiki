@@ -20,10 +20,10 @@ Remove some or all of the existing cassettes:
 
 `$ rm -rf spec/vcr_cassettes features/vcr_cassettes`
 
-Checkout the master branch of [I14y](https://github.com/gsa/i14y) and run the server in test mode (required for the cucumber tests that hit the i14y server):  
+Checkout the main branch of [I14y](https://github.com/gsa/i14y) and run the server in test mode (required for the cucumber tests that hit the i14y server):  
 `$ RAILS_ENV=test rails s -p 8081`
 
-Then, switch to usasearch and create a new branch from master:  
+Then, switch to usasearch and create a new branch from main:  
 `$ git checkout -b cassettes/{date_today}`
 
 Then run the tests:  
