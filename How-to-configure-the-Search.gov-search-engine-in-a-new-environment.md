@@ -9,7 +9,7 @@
 
 That should generate a new Elasticsearch index:
 ```
-$ curl localhost:9256/_cat/indices/*searchgov*/?v
+$ curl localhost:9200/_cat/indices/*searchgov*/?v
 health status index                                   uuid                   pri rep docs.count docs.deleted store.size pri.store.size
 yellow open   development-i14y-documents-searchgov-v1 7Xam03R8RzOyEzinjV3rcA   1   1          0            0       162b           162b
 ```
@@ -24,7 +24,7 @@ url.reload #you should see 'OK' listed as the `url.last_crawl_status` if the url
 ```
 - Verify the I14y Elasticsearch document associated with that URL:
 ```
-$ curl localhost:9256/development-i14y-documents-searchgov-v1/_search -d '
+$ curl localhost:9200/development-i14y-documents-searchgov-v1/_search -d '
 {
   "query":
     {
