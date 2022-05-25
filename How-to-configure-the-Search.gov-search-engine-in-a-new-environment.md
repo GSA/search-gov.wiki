@@ -1,17 +1,5 @@
 # Prerequisites
 - [Set up I14y](https://github.com/GSA/search-gov/wiki/Setting-up-i14y-with-usasearch-for-development)
-- Install [Tika](https://tika.apache.org/), used to parse PDFs and other online documents:
-```
-$ brew install tika
-```
-- Verify your Tika installation:
-```
-tika -t spec/fixtures/pdf/test.pdf
-```
-- Run the Tika REST server:
-```
-$ tika-rest-server
-```
 
 # Steps
 1. In the search-gov console, create an I14y drawer with the handle `'searchgov'`:
