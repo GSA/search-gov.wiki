@@ -19,6 +19,13 @@ If a searchgov domain is unavailable due to a 403 block or a temporary issue, an
 # restart indexing
 > sd.index_sitemaps
 ```
+The `index_sitemaps` method enqueues the sitemaps for processing, which will then trigger the URLs to begin indexing. However, depending on the size of the sitemap(s) and the number of other jobs in the Resque queues, it could take some time for the URLs to be indexed. After some time (10-15 minutes), you can verify that the URLs are being indexed:
+```ruby
+# The `last_crawled_at` value should be quite recent
+sd.searchgov_urls.maximum(:last_crawled_at)
+# run it again after a minute or so, and you should see an even more recent timestamp
+sd.searchgov_urls.maximum(:last_crawled_at)
+```
 
 # How to "Un-Stick" a Domain
 If the domain indexing process dies due to a bug or other issue, you can often "un-stick" the stuck domain by performing the following steps:
