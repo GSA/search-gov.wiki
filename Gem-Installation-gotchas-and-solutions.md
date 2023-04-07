@@ -2,13 +2,6 @@ Running into hiccups when running `bundle install`? Check the section below for 
 
 # Mac
 
-## github-markdown
-
-### OSX (Catalina, Big Sur):
-```
-gem install github-markdown -v '0.6.9' --source 'https://rubygems.org/' -- --with-cflags="-Wno-error=implicit-function-declaration"
-```
-
 ## libv8
 
 ### OSX (Catalina):
