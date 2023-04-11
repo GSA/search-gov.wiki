@@ -2,6 +2,11 @@ Running into hiccups when running `bundle install`? Check the section below for 
 
 # Mac
 
+## eventmachine
+
+https://stackoverflow.com/questions/30818391/gem-eventmachine-fatal-error-openssl-ssl-h-file-not-found
+
+
 ## libv8
 
 ### OSX (Catalina):
