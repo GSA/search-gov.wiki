@@ -4,7 +4,7 @@
 # Steps
 1. In the search-gov console, create an I14y drawer with the handle `'searchgov'`:
 ```ruby
-> I14yDrawer.create!(handle: 'searchgov', description: 'drawer containing documents for the Search.gov search engine')
+I14yDrawer.create!(handle: 'searchgov', description: 'drawer containing documents for the Search.gov search engine')
 ```
 
 That should generate a new Elasticsearch index:
