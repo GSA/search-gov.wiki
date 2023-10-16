@@ -24,17 +24,6 @@ gem install mysql2 -v '0.5.3' -- --with-mysql-config=$(brew --prefix mysql@5.7)/
 ```
 Source: https://gist.github.com/fernandoaleman/12698634824f5d5c00ab57b72ee2ad52
 
-### Mojave
-
-
-## therubyracer
-
-### OSX (Catalina):
-```
-brew install v8@3.15
-gem install therubyracer -v '0.12.3' --source 'https://rubygems.org/' -- --with-system-v8 --with-v8-dir=/usr/local/opt/v8@3.15
-```
-
 # Windows
 
 # 
