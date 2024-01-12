@@ -1,15 +1,17 @@
+NOTE: This has been kept for historical purposes, but this document is not/has not been actively updated and is likely to contain outdated information.
+
 ## Search Engines
 
 * SearchEngine
-  * AzureEngine
-    * AzureCompositeEngine
-    * AzureWebEngine
-    * HostedAzureImageEngine
-  * BingV5Engine
-    * BingV6Search
-      * BingV6ImageSearch
-      * BingV6WebSearch
-  * GoogleSearch
+  * ~~AzureEngine~~ - removed 1/2024
+    * ~~AzureCompositeEngine~~
+    * ~~AzureWebEngine~~
+    * ~~HostedAzureImageEngine~~
+  * ~~BingV5Engine~~ - removed 1/2024
+  * BingV6Search
+    * BingV6ImageSearch
+    * BingV6WebSearch
+  * ~~GoogleSearch~~ - removed 6/2023
   * OasisSearch
 * SearchEngineAdapter
 
